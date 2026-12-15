@@ -24,6 +24,15 @@ class HostGuard
 
         $path = $request->path();
 
+        // The printing provider portal has its own host and its own pages.
+        if ($host === strtolower((string) config('providers.host'))) {
+            $menu = collect(config('providers.menu'))->flatMap(fn (array $item) => $item['children'] ?? [$item])->pluck('path')->all();
+
+            return $request->is(...$menu, ...['dashboard/export']) || $request->is('/', 'privacy', 'register', 'login', 'logout', 'forgot-password', 'reset-password', 'reset-password/*', 'email/*', 'dashboard', 'profile', 'admin', 'admin/*')
+                ? $next($request)
+                : response('Not Found', 404, ['Content-Type' => 'text/plain; charset=UTF-8']);
+        }
+
         if ($path === '/') {
             return redirect('/mailbox/login');
         }

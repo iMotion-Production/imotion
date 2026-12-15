@@ -14,6 +14,9 @@ use App\Http\Controllers\Mailbox\MailboxController;
 use App\Http\Controllers\Mailbox\WebmailSigninController;
 use Illuminate\Support\Facades\Route;
 
+// First, so the provider host's own '/' wins over the marketing home page.
+require __DIR__.'/providers.php';
+
 Route::get('/', HomeController::class)->name('home');
 Route::get('/digital-marketing', DigitalMarketingController::class)->name('service.digital-marketing');
 Route::get('/printing-design', PrintingDesignController::class)->name('service.printing-design');
